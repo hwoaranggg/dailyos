@@ -18,7 +18,11 @@ import workRouter from "./routes/work.js";
 
 export const app = express();
 app.disable("x-powered-by");
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(helmet({ contentSecurityPolicy: false, frameguard: false }));
+app.use((_req, res, next) => {
+  res.setHeader("Content-Security-Policy", "frame-ancestors https://telegram.org https://*.telegram.org");
+  next();
+});
 app.use(cors({ origin: config.CLIENT_ORIGIN.split(",").map((item) => item.trim()), credentials: false }));
 app.use(express.json({ limit: "1mb" }));
 app.use(morgan(config.NODE_ENV === "production" ? "combined" : "dev"));
