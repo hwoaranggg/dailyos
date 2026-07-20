@@ -1,0 +1,16 @@
+{
+  "name": "dailyos",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @dailyos/api\" \"npm run dev -w @dailyos/web\"",
+    "build": "npm run build -w @dailyos/api && npm run build -w @dailyos/web",
+    "typecheck": "npm run typecheck -w @dailyos/api && npm run typecheck -w @dailyos/web",
+    "seed": "npm run seed -w @dailyos/api",
+    "start": "npm run start -w @dailyos/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
